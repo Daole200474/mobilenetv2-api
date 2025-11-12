@@ -2,6 +2,7 @@ import os, io, time, json, logging
 import numpy as np
 from PIL import Image, UnidentifiedImageError, ImageFile
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 # Nếu gọi từ web front-end cần CORS, mở 2 dòng dưới:
 # from flask_cors import CORS
 import onnxruntime as ort
@@ -28,6 +29,11 @@ logger = logging.getLogger("mobilenetv2-api")
 
 # ============================ FLASK APP =======================
 app = Flask(__name__)
+CORS(app, resources={
+    r"/predict": {"origins": "*"},
+    r"/health": {"origins": "*"}
+})
+
 app.config["MAX_CONTENT_LENGTH"] = MAX_PAYLOAD_MB * 1024 * 1024
 # Nếu cần CORS (gọi từ web):
 # CORS(app, resources={r"/predict": {"origins": "*"}, r"/health": {"origins": "*"}})
